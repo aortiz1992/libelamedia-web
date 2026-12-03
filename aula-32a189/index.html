@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f4ead9">
+<title>Aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="academia.css?v=3">
+</head>
+<body>
+  <main id="app" aria-live="polite">
+    <section class="lock" id="lock">
+      <div class="lock-card">
+        <figure class="lock-photo">
+          <img src="img/entrada.webp" width="900" height="1205" alt="İki kedi küçük bir teknede İstanbul'dan İspanya'ya gidiyor">
+          <figcaption>İstanbul → España ♥</figcaption>
+        </figure>
+        <form id="lockForm" class="lock-form" autocomplete="off">
+          <h1>Aula de español</h1>
+          <p class="lock-sub">Şifreni yaz · Passwort eingeben</p>
+          <label class="visually-hidden" for="pw">Şifre</label>
+          <input id="pw" type="password" autocomplete="current-password" required>
+          <label class="remember"><input type="checkbox" id="remember" checked> Bu cihazda hatırla</label>
+          <button type="submit" class="btn btn-primary">Gir</button>
+          <p class="lock-error" id="lockError" hidden>Şifre yanlış. Tekrar dene.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <script src="academia.js?v=3"></script>
+</body>
+</html>
