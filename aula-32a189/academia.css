@@ -294,3 +294,4 @@ input.mi.wrong { border-color: var(--bad); background: var(--bad-soft); }
 .ptxt { white-space: pre-wrap; background: var(--paper); border-radius: 10px; padding: 8px 10px; margin: 6px 0; }
 .skipline{text-align:center;margin-top:1.2rem}
 .skipbox select{font:inherit;padding:.3rem .4rem;max-width:100%;border-radius:6px;border:1px solid #c9b79a;background:#fffaf0}
+.bkbar{box-shadow:none}

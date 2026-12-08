@@ -242,7 +242,13 @@
     var who = allDone || nightTime() ? '🌙 ' + LUNA() : '☀️ ' + SOL();
     h += '<div class="cats-note"><img src="img/' + note[0] + '" width="110" height="110" alt="' + esc(SOL() + ' ve ' + LUNA()) + '"><div class="bubble"><span class="hand">' + esc(note[2]) + '</span>' + esc(note[1]) + '<span class="sign">— ' + esc(who) + '</span></div></div>';
     if (!Object.keys(S.done).length) h += '<p class="meta skipline">Daha önce başladın ve ilerlemen mi kayboldu? <a href="#/progreso">⏩ Kaldığın yerden devam et</a></p>';
-    if (backupDue()) h += '<section class="hero bkwarn"><p><b>💾 Haftalık yedek zamanı!</b> İlerlemen sadece bu tarayıcıda kayıtlı. Bir dosya indir ve sakla (ör. iCloud Drive).</p><p style="margin:0"><button class="btn btn-small btn-primary" data-backup>Yedek indir</button></p></section>';
+    var studied = S.days.indexOf(today()) >= 0 && Object.keys(S.done).length, saved = S.backup === today();
+    h += '<section class="hero bkbar' + (studied && !saved ? ' bkwarn' : '') + '"><p style="margin:0 0 .6rem">' +
+      (studied && !saved ? '<b>💾 Bugün çalıştın!</b> Bitirince ilerlemeni indir ve dosyayı sakla. Yarın “İlerlemeyi yükle” ile kaldığın yerden devam edersin.'
+        : saved ? '✓ Bugünkü ilerlemen indirildi (' + today() + '). Yeni bir cihazda veya tarayıcıda: “İlerlemeyi yükle”.'
+        : 'İlerlemen sadece bu tarayıcıda kayıtlı. Her oturumdan sonra indir, ertesi gün gerekirse yükle.') +
+      '</p><p style="margin:0"><button class="btn btn-small btn-primary" data-backup>💾 İlerlemeyi indir</button> <button class="btn btn-small" data-restore>📂 İlerlemeyi yükle</button>' +
+      (S.backup ? ' <span class="meta">Son indirme: ' + S.backup + '</span>' : '') + '</p></section>';
     h += '<div class="sechead"><h2>Pul koleksiyonun</h2><span class="meta">' + doneDays + ' / 60 gün</span></div><section class="weeks">';
     DATA.plan.semanas.forEach(function (w) {
       var has = !!DATA.semanas[String(w.n)], got = has && weekDone(w.n);
@@ -274,6 +280,7 @@
     });
     h += '</div>';
     if (!dayDone(d)) h += '<p class="meta skipline"><button class="btn btn-small" data-skipday="' + d.id + '">⏩ Bu günü daha önce yaptım — tamamlandı say</button></p>';
+    else h += '<section class="hero bkbar' + (S.backup === today() ? '' : ' bkwarn') + '" style="margin-top:1.2rem"><p style="margin:0 0 .6rem"><b>🎉 Bu gün bitti!</b> ' + (S.backup === today() ? 'İlerlemen bugün indirildi ✓' : 'Şimdi ilerlemeni indir ve dosyayı sakla.') + '</p><p style="margin:0"><button class="btn btn-small btn-primary" data-backup>💾 İlerlemeyi indir</button></p></section>';
     app.innerHTML = h;
   }
 
@@ -709,11 +716,11 @@
   function downloadBackup() {
     var blob = new Blob([JSON.stringify({ app: 'aula', v: 1, fecha: today(), estado: S }, null, 1)], { type: 'application/json' });
     var a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = 'aula-yedek-' + today() + '.json';
+    a.href = URL.createObjectURL(blob); a.download = 'aula-ilerleme-' + today() + '.json';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
-    S.backup = today(); save(); toast('Yedek indirildi 💾');
-    if (location.hash.indexOf('progreso') < 0) home(); else progreso();
+    S.backup = today(); save(); toast('İlerleme indirildi 💾 Dosyayı sakla');
+    route();
   }
   function loadBackup(file) {
     var r = new FileReader();
@@ -721,10 +728,13 @@
       try {
         var j = JSON.parse(r.result);
         if (!j || j.app !== 'aula' || !j.estado || !j.estado.done) throw new Error('x');
-        if (!confirm('Bu yedek yüklensin mi? (' + j.fecha + ') Bu cihazdaki ilerlemenin yerine geçer.')) return;
+        var nf = Object.keys(j.estado.done).length, nh = Object.keys(S.done).length;
+        var NL = String.fromCharCode(10);
+        if (!confirm('Bu ilerleme dosyası yüklensin mi?' + NL + NL + 'Dosya: ' + j.fecha + ' · ' + nf + ' blok' + NL + 'Bu cihaz: ' + nh + ' blok' +
+          (nf < nh ? NL + NL + '⚠️ Dosyada bu cihazdakinden DAHA AZ ilerleme var!' : '') + NL + NL + 'Bu cihazdaki ilerlemenin yerine geçer.')) return;
         localStorage.setItem(STATE_STORE, JSON.stringify(j.estado));
-        S = loadState(); toast('Yedek yüklendi ✓'); route();
-      } catch (e) { toast('Bu dosya bir Aula yedeği değil'); }
+        S = loadState(); toast('İlerleme yüklendi ✓ Kaldığın yerden devam!'); route();
+      } catch (e) { toast('Bu dosya bir Aula ilerleme dosyası değil'); }
     };
     r.readAsText(file);
   }
@@ -741,7 +751,7 @@
   function progreso() {
     var h = header() + '<p class="meta"><a href="#/">‹ Ana sayfa</a></p><section class="panel"><h2>İlerleme · Progreso</h2>' +
       '<p class="meta">Aktif gün: <b>' + S.days.length + '</b> · Seri: <b>' + streak() + '</b> · Kart: <b>' + Object.keys(S.srs).length + '</b> · Son yedek: <b>' + (S.backup || '—') + '</b></p>' +
-      '<p class="bk"><button class="btn btn-small btn-primary" data-backup>💾 Yedek indir</button> <button class="btn btn-small" data-restore>📂 Yedek yükle</button></p>';
+      '<p class="bk"><button class="btn btn-small btn-primary" data-backup>💾 İlerlemeyi indir</button> <button class="btn btn-small" data-restore>📂 İlerlemeyi yükle</button></p>';
     var avail = allDays().filter(function (d) { return d.data; });
     var nextD = avail.find(function (d) { return !dayDone(d); }) || avail[avail.length - 1];
     h += '<div class="task skipbox"><h3>⏩ İlerlemen mi kayboldu?</h3><p>Yedeğin yoksa sorun değil: kaldığın günü seç. Ondan önceki bütün günler “tamamlandı” sayılır ve kelimeleri tekrar kartlarına eklenir.</p>' +
