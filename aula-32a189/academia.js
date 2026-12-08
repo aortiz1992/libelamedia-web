@@ -29,6 +29,7 @@
     s.srs = s.srs || {};        // es: {box, due, tr, de, w}
     s.notes = s.notes || {};    // "w01d1:5:0": texto
     s.days = s.days || [];      // fechas con actividad
+    s.skip = s.skip || {};      // bloques marcados como hechos sin hacerlos ("w01d1:3": fecha)
     return s;
   }
   function save() {
@@ -240,6 +241,7 @@
       : ['gatos-hola.webp', pick(['Seni bekliyorduk! Bugün yeni kelimeler var. 🐾', 'Her gün biraz daha İspanyolca. Sol ve Luna yanında!', 'Hazır mısın? Kalemini al, başlıyoruz. ✏️', 'Bil bakalım: Sol = güneş ☀️, Luna = ay 🌙. İkisi de İspanyolca!']), '¡Hola, ' + (NAME() || 'guapa') + '!'];
     var who = allDone || nightTime() ? '🌙 ' + LUNA() : '☀️ ' + SOL();
     h += '<div class="cats-note"><img src="img/' + note[0] + '" width="110" height="110" alt="' + esc(SOL() + ' ve ' + LUNA()) + '"><div class="bubble"><span class="hand">' + esc(note[2]) + '</span>' + esc(note[1]) + '<span class="sign">— ' + esc(who) + '</span></div></div>';
+    if (!Object.keys(S.done).length) h += '<p class="meta skipline">Daha önce başladın ve ilerlemen mi kayboldu? <a href="#/progreso">⏩ Kaldığın yerden devam et</a></p>';
     if (backupDue()) h += '<section class="hero bkwarn"><p><b>💾 Haftalık yedek zamanı!</b> İlerlemen sadece bu tarayıcıda kayıtlı. Bir dosya indir ve sakla (ör. iCloud Drive).</p><p style="margin:0"><button class="btn btn-small btn-primary" data-backup>Yedek indir</button></p></section>';
     h += '<div class="sechead"><h2>Pul koleksiyonun</h2><span class="meta">' + doneDays + ' / 60 gün</span></div><section class="weeks">';
     DATA.plan.semanas.forEach(function (w) {
@@ -271,8 +273,51 @@
         '<small>' + b.minutos + ' dk' + extra + '</small></span><span class="chk">' + (done ? '✓' : '›') + '</span></button>';
     });
     h += '</div>';
+    if (!dayDone(d)) h += '<p class="meta skipline"><button class="btn btn-small" data-skipday="' + d.id + '">⏩ Bu günü daha önce yaptım — tamamlandı say</button></p>';
     app.innerHTML = h;
   }
+
+  /* ---------------- saltar (si el progreso se perdió) ---------------- */
+  function skipDay(d) {
+    var n = Object.keys(S.srs).length;
+    d.data.bloques.forEach(function (b, i) {
+      var key = d.id + ':' + i;
+      if (S.done[key]) return;
+      S.done[key] = true; S.skip[key] = today();
+      if (b.tipo === 'vocab') b.palabras.forEach(function (p) {
+        // tarjetas repartidas en la próxima semana para no amontonarlas el mismo día
+        if (!S.srs[p.es]) S.srs[p.es] = { box: 1, due: addDays(today(), 1 + (n++ % 7)), tr: p.tr, de: p.de, w: d.w };
+      });
+    });
+  }
+  function skipUntil(id) {
+    var list = allDays().filter(function (d) { return d.data; }), k = 0;
+    for (; k < list.length && list[k].id !== id; k++) skipDay(list[k]);
+    save(); return k;
+  }
+  function undoSkips() {
+    Object.keys(S.skip).forEach(function (key) { delete S.done[key]; });
+    S.skip = {}; save();
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-skipday]');
+    if (b) {
+      var d = findDay(b.getAttribute('data-skipday'));
+      if (!d || !confirm('Bu günün bütün blokları “tamamlandı” olarak işaretlensin mi? (Notların ve yazdıkların silinmez.)')) return;
+      skipDay(d); save(); toast('⏩ Gün tamamlandı sayıldı'); location.hash = '#/';
+      return;
+    }
+    if (e.target.closest('[data-skipuntil]')) {
+      var sel = $('#skipSel'), opt = sel && sel.options[sel.selectedIndex];
+      if (!opt || !confirm('“' + opt.text + '” gününden ÖNCEKİ bütün günler tamamlandı sayılsın mı?')) return;
+      var n = skipUntil(sel.value); toast('⏩ ' + n + ' gün tamamlandı sayıldı'); location.hash = '#/d/' + sel.value;
+      return;
+    }
+    if (e.target.closest('[data-unskip]')) {
+      if (!confirm('Atlanan (⏩) bütün bloklar tekrar “yapılmadı” olsun mu?')) return;
+      undoSkips(); toast('Geri alındı'); progreso();
+    }
+  });
 
   /* ---------------- bloque ---------------- */
   function block(d, i) {
@@ -697,13 +742,20 @@
     var h = header() + '<p class="meta"><a href="#/">‹ Ana sayfa</a></p><section class="panel"><h2>İlerleme · Progreso</h2>' +
       '<p class="meta">Aktif gün: <b>' + S.days.length + '</b> · Seri: <b>' + streak() + '</b> · Kart: <b>' + Object.keys(S.srs).length + '</b> · Son yedek: <b>' + (S.backup || '—') + '</b></p>' +
       '<p class="bk"><button class="btn btn-small btn-primary" data-backup>💾 Yedek indir</button> <button class="btn btn-small" data-restore>📂 Yedek yükle</button></p>';
+    var avail = allDays().filter(function (d) { return d.data; });
+    var nextD = avail.find(function (d) { return !dayDone(d); }) || avail[avail.length - 1];
+    h += '<div class="task skipbox"><h3>⏩ İlerlemen mi kayboldu?</h3><p>Yedeğin yoksa sorun değil: kaldığın günü seç. Ondan önceki bütün günler “tamamlandı” sayılır ve kelimeleri tekrar kartlarına eklenir.</p>' +
+      '<p><label>Kaldığım gün: <select id="skipSel">' + avail.map(function (d) {
+        return '<option value="' + d.id + '"' + (d.id === nextD.id ? ' selected' : '') + '>' + d.w + '. hafta, ' + (d.i + 1) + '. gün — ' + esc(d.data.titulo_tr) + '</option>';
+      }).join('') + '</select></label> <button class="btn btn-small btn-primary" data-skipuntil>Buradan devam et →</button></p>' +
+      (Object.keys(S.skip).length ? '<p class="meta">⏩ işaretli bloklar atlandı. <button class="btn btn-small" data-unskip>Atlamaları geri al</button></p>' : '') + '</div>';
     allDays().filter(function (d) { return d.data; }).forEach(function (d) {
       var rows = '';
       d.data.bloques.forEach(function (b, i) {
         var key = d.id + ':' + i, sc = S.scores[key] || S.scores[key + ':q'];
         var txt = Object.keys(S.notes).filter(function (k) { return k.indexOf(key + ':') === 0 && S.notes[k].trim(); }).map(function (k) { return '<p class="ptxt">' + esc(S.notes[k]) + '</p>'; }).join('');
         if (!S.done[key] && !sc && !txt) return;
-        rows += '<tr><td>' + (S.done[key] ? '✓' : '·') + '</td><td>' + esc(b.titulo) + (txt ? '<details><summary>Yazdıkları</summary>' + txt + '</details>' : '') + '</td><td>' + esc(scoreTxt(sc)) + '</td></tr>';
+        rows += '<tr><td>' + (S.skip[key] ? '⏩' : S.done[key] ? '✓' : '·') + '</td><td>' + esc(b.titulo) + (txt ? '<details><summary>Yazdıkları</summary>' + txt + '</details>' : '') + '</td><td>' + esc(scoreTxt(sc)) + '</td></tr>';
       });
       if (rows) h += '<h3>' + d.w + '. hafta · ' + (d.i + 1) + '. gün — ' + esc(d.data.titulo_es) + '</h3><table class="prog">' + rows + '</table>';
     });
