@@ -70,7 +70,7 @@ footer{color:#565959;font-size:12px;padding:20px 0 40px}
   <li><b>02 Benefits</b>: larger socks, three colour groups of two stacked vertically; checklist now uses the supplied tick.</li>
   <li><b>A+ 03</b>: clean sock artwork, three groups (orange, white, black) of two slightly overlapping pairs, closer to the heading, more space before the next module.</li>
   <li><b>A+ 04</b>: more breathing room at the top and bottom.</li>
-  <li><b>A+ 05</b>: new natural group photo at a tennis club, same four characters; the woman on the left now wears cropped trousers with navy (#092D51) socks.</li>
+  <li><b>A+ 05</b>: same four characters and studio setting, more natural expressions; each outfit now matches its socks (office with navy #092D51 dress socks, tennis and sport with the striped crew socks, casual with white ankle socks).</li>
   <li><b>A+ 06</b>: extra-foot artifact fixed, both legs, ankles and shoes connect naturally.</li>
  </ul>
  <h2>What changed in round 2</h2>
@@ -134,18 +134,18 @@ footer{color:#565959;font-size:12px;padding:20px 0 40px}
 <div class="sec">
  <h2>Von der Marke</h2>
  <div class="aplus">
-  <img src="img/aplus_01_basic.jpg?v=8" alt="Basic, nie langweilig" width="1464" height="600" loading="lazy">
-  <img src="img/aplus_02_little_things.jpg?v=8" alt="Kleine Dinge zählen" width="1464" height="600" loading="lazy">
-  <img src="img/aplus_03_pack.jpg?v=8" alt="6 Paar, 3 Farben" width="1464" height="600" loading="lazy">
-  <img src="img/aplus_04_family.jpg?v=8" alt="Familiensache" width="1464" height="600" loading="lazy">
-  <img src="img/aplus_05_ordinary.jpg?v=8" alt="Alltag heißt nicht gewöhnlich" width="1464" height="600" loading="lazy">
-  <img src="img/aplus_06_edge.jpg?v=8" alt="Everyday with an edge" width="1464" height="600" loading="lazy">
+  <img src="img/aplus_01_basic.jpg?v=9" alt="Basic, nie langweilig" width="1464" height="600" loading="lazy">
+  <img src="img/aplus_02_little_things.jpg?v=9" alt="Kleine Dinge zählen" width="1464" height="600" loading="lazy">
+  <img src="img/aplus_03_pack.jpg?v=9" alt="6 Paar, 3 Farben" width="1464" height="600" loading="lazy">
+  <img src="img/aplus_04_family.jpg?v=9" alt="Familiensache" width="1464" height="600" loading="lazy">
+  <img src="img/aplus_05_ordinary.jpg?v=9" alt="Alltag heißt nicht gewöhnlich" width="1464" height="600" loading="lazy">
+  <img src="img/aplus_06_edge.jpg?v=9" alt="Everyday with an edge" width="1464" height="600" loading="lazy">
  </div>
 </div>
 
 <div class="sec">
  <h2>Videos zu diesem Produkt</h2>
- <div class="video"><video src="video.mp4" poster="img/video_poster.jpg?v=8" controls playsinline preload="none"></video></div>
+ <div class="video"><video src="video.mp4" poster="img/video_poster.jpg?v=9" controls playsinline preload="none"></video></div>
 </div>
 <footer>Preview prepared by LIBELAMEDIA for VOXENE · round 2 · private page</footer>
 </div>
@@ -168,12 +168,12 @@ function file(s) { return s.opts[pick[s.id]][1]; }
 function render() {
  $('thumbs').innerHTML = SLOTS.map((s, i) =>
   `<button class="th${s.video ? ' vid' : ''}${i === cur ? ' on' : ''}" data-i="${i}" aria-label="${s.name}">` +
-  `<img src="img/${s.video ? 'video_poster' : 't_' + file(s)}.jpg?v=8" alt="">` +
+  `<img src="img/${s.video ? 'video_poster' : 't_' + file(s)}.jpg?v=9" alt="">` +
   (s.video ? '<i></i>' : '') + (s.opts && s.opts.length > 1 ? '<span class="dot"></span>' : '') + '</button>').join('');
  const s = SLOTS[cur];
  $('stage').innerHTML = s.video
-  ? '<video src="video.mp4" poster="img/video_poster.jpg?v=8" controls autoplay playsinline></video>'
-  : `<img src="img/${file(s)}.jpg?v=8" alt="${s.id} ${s.name}">`;
+  ? '<video src="video.mp4" poster="img/video_poster.jpg?v=9" controls autoplay playsinline></video>'
+  : `<img src="img/${file(s)}.jpg?v=9" alt="${s.id} ${s.name}">`;
  $('opts').innerHTML = s.opts && s.opts.length > 1
   ? `<div class="lab">${s.id} ${s.name}: ${s.opts.length} options</div><div class="row">` +
     s.opts.map((o, k) => `<button data-k="${k}" class="${k === pick[s.id] ? 'on' : ''}">${o[0]}</button>`).join('') + '</div>'
