@@ -160,12 +160,12 @@ function file(s) { return s.opts[pick[s.id]][1]; }
 function render() {
  $('thumbs').innerHTML = SLOTS.map((s, i) =>
   `<button class="th${s.video ? ' vid' : ''}${i === cur ? ' on' : ''}" data-i="${i}" aria-label="${s.name}">` +
-  `<img src="img/${s.video ? 'video_poster' : 't_' + file(s)}.jpg" alt="">` +
+  `<img src="img/${s.video ? 'video_poster' : 't_' + file(s)}.jpg?v=4" alt="">` +
   (s.video ? '<i></i>' : '') + (s.opts && s.opts.length > 1 ? '<span class="dot"></span>' : '') + '</button>').join('');
  const s = SLOTS[cur];
  $('stage').innerHTML = s.video
   ? '<video src="video.mp4" poster="img/video_poster.jpg?v=4" controls autoplay playsinline></video>'
-  : `<img src="img/${file(s)}.jpg" alt="${s.id} ${s.name}">`;
+  : `<img src="img/${file(s)}.jpg?v=4" alt="${s.id} ${s.name}">`;
  $('opts').innerHTML = s.opts && s.opts.length > 1
   ? `<div class="lab">${s.id} ${s.name}: ${s.opts.length} options</div><div class="row">` +
     s.opts.map((o, k) => `<button data-k="${k}" class="${k === pick[s.id] ? 'on' : ''}">${o[0]}</button>`).join('') + '</div>'
