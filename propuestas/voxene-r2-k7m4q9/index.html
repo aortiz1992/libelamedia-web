@@ -141,18 +141,18 @@ footer{color:#565959;font-size:12px;padding:20px 0 40px}
 <div class="sec">
  <h2>Von der Marke</h2>
  <div class="aplus">
-  <img src="img/aplus_01_basic.jpg?v=20" alt="Basic, nie langweilig" width="1464" height="600" loading="lazy">
-  <img src="img/aplus_02_little_things.jpg?v=20" alt="Kleine Dinge zählen" width="1464" height="600" loading="lazy">
-  <img src="img/aplus_03_pack.jpg?v=20" alt="6 Paar, 3 Farben" width="1464" height="600" loading="lazy">
-  <img src="img/aplus_04_family.jpg?v=20" alt="Familiensache" width="1464" height="600" loading="lazy">
-  <img src="img/aplus_05_ordinary.jpg?v=20" alt="Alltag heißt nicht gewöhnlich" width="1464" height="600" loading="lazy">
-  <img src="img/aplus_06_edge.jpg?v=20" alt="Everyday with an edge" width="1464" height="600" loading="lazy">
+  <img src="img/aplus_01_basic.jpg?v=21" alt="Basic, nie langweilig" width="1464" height="600" loading="lazy">
+  <img src="img/aplus_02_little_things.jpg?v=21" alt="Kleine Dinge zählen" width="1464" height="600" loading="lazy">
+  <img src="img/aplus_03_pack.jpg?v=21" alt="6 Paar, 3 Farben" width="1464" height="600" loading="lazy">
+  <img src="img/aplus_04_family.jpg?v=21" alt="Familiensache" width="1464" height="600" loading="lazy">
+  <img src="img/aplus_05_ordinary.jpg?v=21" alt="Alltag heißt nicht gewöhnlich" width="1464" height="600" loading="lazy">
+  <img src="img/aplus_06_edge.jpg?v=21" alt="Everyday with an edge" width="1464" height="600" loading="lazy">
  </div>
 </div>
 
 <div class="sec">
  <h2>Videos zu diesem Produkt</h2>
- <div class="video"><video src="video.mp4" poster="img/video_poster.jpg?v=20" controls playsinline preload="none"></video></div>
+ <div class="video"><video src="video.mp4" poster="img/video_poster.jpg?v=21" controls playsinline preload="none"></video></div>
 </div>
 <footer>Preview prepared by LIBELAMEDIA for VOXENE · round 2 · private page</footer>
 </div>
@@ -175,12 +175,12 @@ function file(s) { return s.opts[pick[s.id]][1]; }
 function render() {
  $('thumbs').innerHTML = SLOTS.map((s, i) =>
   `<button class="th${s.video ? ' vid' : ''}${i === cur ? ' on' : ''}" data-i="${i}" aria-label="${s.name}">` +
-  `<img src="img/${s.video ? 'video_poster' : 't_' + file(s)}.jpg?v=20" alt="">` +
+  `<img src="img/${s.video ? 'video_poster' : 't_' + file(s)}.jpg?v=21" alt="">` +
   (s.video ? '<i></i>' : '') + (s.opts && s.opts.length > 1 ? '<span class="dot"></span>' : '') + '</button>').join('');
  const s = SLOTS[cur];
  $('stage').innerHTML = s.video
-  ? '<video src="video.mp4" poster="img/video_poster.jpg?v=20" controls autoplay playsinline></video>'
-  : `<img src="img/${file(s)}.jpg?v=20" alt="${s.id} ${s.name}">`;
+  ? '<video src="video.mp4" poster="img/video_poster.jpg?v=21" controls autoplay playsinline></video>'
+  : `<img src="img/${file(s)}.jpg?v=21" alt="${s.id} ${s.name}">`;
  $('opts').innerHTML = s.opts && s.opts.length > 1
   ? `<div class="lab">${s.id} ${s.name}: ${s.opts.length} options</div><div class="row">` +
     s.opts.map((o, k) => `<button data-k="${k}" class="${k === pick[s.id] ? 'on' : ''}">${o[0]}</button>`).join('') + '</div>'
