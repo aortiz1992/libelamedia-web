@@ -295,3 +295,30 @@ input.mi.wrong { border-color: var(--bad); background: var(--bad-soft); }
 .skipline{text-align:center;margin-top:1.2rem}
 .skipbox select{font:inherit;padding:.3rem .4rem;max-width:100%;border-radius:6px;border:1px solid #c9b79a;background:#fffaf0}
 .bkbar{box-shadow:none}
+
+/* ---------- tipos nuevos (semana 3) ---------- */
+.clock { display: block; margin: 4px 0 10px; }
+.clock .cf { fill: #fffdf8; stroke: var(--blue); stroke-width: 3; }
+.clock .ct line { stroke: var(--ink); stroke-linecap: round; }
+.clock .hh { stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
+.clock .mh { stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
+.clock .cc { fill: var(--accent); }
+.listen { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ltxt { font-style: italic; color: var(--muted); }
+select.mi { min-height: 34px; border: 2px solid var(--line); border-radius: 10px; padding: 0 6px; font: inherit; background: #fff; margin: 0 3px; color: var(--ink); }
+select.mi.right { border-color: var(--ok); background: var(--ok-soft); }
+select.mi.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.marca { line-height: 2.5; }
+.mk { font: inherit; border: 2px solid transparent; background: transparent; border-radius: 8px; padding: 1px 4px; cursor: pointer; color: var(--ink); }
+.mk.sel { background: var(--mustard-soft); border-color: var(--mustard); }
+.mk.right { background: var(--ok-soft); border-color: var(--ok); }
+.mk.wrong { background: var(--bad-soft); border-color: var(--bad); }
+.mk.miss { border-color: var(--ok); border-style: dashed; }
+.chat { display: grid; gap: 8px; margin: 6px 0 10px; }
+.bub { max-width: 82%; padding: 9px 13px; border-radius: 16px; box-shadow: 0 1px 0 rgba(0,0,0,.06); }
+.bub b { display: block; font-size: 13px; color: var(--blue); }
+.bub .speak { margin-left: 6px; width: 30px; height: 30px; font-size: 14px; vertical-align: middle; }
+.bub.them { background: #fff; justify-self: start; border-bottom-left-radius: 4px; }
+.bub.me { background: #dcf3c8; justify-self: end; border-bottom-right-radius: 4px; }
+.bub.me.wrong { background: var(--bad-soft); }
+.bub-opts { display: grid; gap: 6px; justify-self: end; width: min(100%, 420px); }

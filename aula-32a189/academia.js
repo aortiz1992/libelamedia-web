@@ -449,13 +449,18 @@
   var DEFQ = {
     corrige: 'Hatayı bul ve cümleyi düzelt.', tabla: 'Tabloyu doldur.', cloze: 'Boşlukları doldur.',
     dialogo: 'Diyaloğu doğru sıraya koy (satırlara dokun).', clasifica: 'Her kelimeyi doğru gruba koy.',
-    cruci: 'Bulmaca: ipuçlarını çöz. Baş harfler gizli bir kelime oluşturur!', intruso: 'Hangisi gruba uymuyor?'
+    cruci: 'Bulmaca: ipuçlarını çöz. Baş harfler gizli bir kelime oluşturur!', intruso: 'Hangisi gruba uymuyor?',
+    escucha: 'Dinle ve cevapla (önce yazıya bakma!).', reloj: 'Saat kaç? İspanyolca yaz.', letras: 'Harfleri sırala: kelimeyi bul.',
+    elige: 'Her boşluk için doğru seçeneği seç.', marca: 'Doğru kelimelere dokun.', chat: 'Sohbeti tamamla: doğru cevabı seç.'
   };
   function normItem(it) {
     var o = {}; for (var k in it) o[k] = it[k];
     if (!o.q && DEFQ[o.t]) o.q = DEFQ[o.t];
     if (o.t === 'vf') { o.t = 'choice'; o.opts = ['✓ Doğru (verdadero)', '✗ Yanlış (falso)']; o.a = it.a ? 0 : 1; }
     if (o.t === 'intruso') o.t = 'choice';
+    if (o.t === 'escucha') { o.t = 'choice'; o.audio = it.es; }
+    if (o.t === 'reloj') { o.t = 'fill'; o.clock = [it.h, it.m]; }
+    if (o.t === 'letras') { o.t = 'order'; o.words = it.a.toUpperCase().split(''); o.a = it.a.toUpperCase(); o.sep = ''; o.letras = true; }
     return o;
   }
   function clozeParts(t) {
@@ -464,8 +469,22 @@
     out.push({ s: t.slice(last) });
     return out;
   }
-  var MULTI = { tabla: 1, cloze: 1, cruci: 1 };
+  function eligeParts(t) {
+    var out = [], re = /\[\[(.+?)\]\]/g, last = 0, m;
+    while ((m = re.exec(t))) { var o = m[1].split('|'); out.push({ s: t.slice(last, m.index) }); out.push({ gap: true, a: [o[0]], opts: o }); last = re.lastIndex; }
+    out.push({ s: t.slice(last) });
+    return out;
+  }
+  function marcaToks(t) { return t.split(/\s+/).filter(Boolean).map(function (w) { var hit = /\*/.test(w); return { w: w.replace(/\*/g, ''), hit: hit }; }); }
+  function clockSvg(h, m) {
+    var ha = ((h % 12) + m / 60) * 30, ma = m * 6, t = '';
+    for (var i = 0; i < 12; i++) { var a = i * Math.PI / 6; t += '<line x1="' + (50 + 40 * Math.sin(a)).toFixed(1) + '" y1="' + (50 - 40 * Math.cos(a)).toFixed(1) + '" x2="' + (50 + 45 * Math.sin(a)).toFixed(1) + '" y2="' + (50 - 45 * Math.cos(a)).toFixed(1) + '" stroke-width="' + (i % 3 ? 1.5 : 3) + '"/>'; }
+    return '<svg class="clock" viewBox="0 0 100 100" width="130" height="130" role="img" aria-label="saat"><circle cx="50" cy="50" r="47" class="cf"/><g class="ct">' + t + '</g>' +
+      '<line x1="50" y1="50" x2="50" y2="26" class="hh" transform="rotate(' + ha + ' 50 50)"/><line x1="50" y1="50" x2="50" y2="14" class="mh" transform="rotate(' + ma + ' 50 50)"/><circle cx="50" cy="50" r="3.5" class="cc"/></svg>';
+  }
+  var MULTI = { tabla: 1, cloze: 1, cruci: 1, elige: 1 };
   function multiSpec(it) {
+    if (it.t === 'elige') return eligeParts(it.texto).filter(function (p) { return p.gap; }).map(function (p) { return p.a; });
     if (it.t === 'tabla') return it.rows.map(function (r) { return arr(r[1]); });
     if (it.t === 'cloze') return clozeParts(it.texto).filter(function (p) { return p.gap; }).map(function (p) { return p.a; });
     return it.clues.map(function (c) { return arr(c.a); });
@@ -553,9 +572,21 @@
       var a = answers[j], q = qel(j);
       if (it.t === 'choice') { markChoice(j, it); feedback(j, a === it.a, it); return; }
       if (it.t === 'match') { feedback(j, a === true, it); return; }
+      if (it.t === 'marca') {
+        var tk = marcaToks(it.texto), selm = a || [], badM = 0, want = [];
+        tk.forEach(function (x, m) { var on = selm.indexOf(m) >= 0, el = q.querySelector('.mk[data-m="' + m + '"]'); if (x.hit) want.push(x.w); if (on !== x.hit) badM++; if (el) { el.classList.remove('right', 'wrong', 'miss'); if (on) el.classList.add(x.hit ? 'right' : 'wrong'); else if (x.hit) el.classList.add('miss'); } });
+        feedback(j, !badM, it, badM ? 'Doğrusu: <b>' + want.map(esc).join(' · ') + '</b>.' : '', true);
+        return;
+      }
+      if (it.t === 'chat') {
+        var stp = it.lineas.filter(function (l) { return l.opts; }), cs = a || [];
+        var okC = stp.every(function (l, m) { return cs[m] === l.a; });
+        feedback(j, okC, it, okC ? '' : 'Doğrusu: <b>' + stp.map(function (l) { return esc(l.opts[l.a]); }).join(' → ') + '</b>.', true);
+        return;
+      }
       if (it.t === 'order') { var r = check(a || '', [it.a]); feedback(j, r !== 'mal', it, r === 'acento' ? 'Aksanlara dikkat.' : ''); return; }
       if (MULTI[it.t]) {
-        var spec = multiSpec(it), vals = a || [], bad = [], ins = q.querySelectorAll('input.mi');
+        var spec = multiSpec(it), vals = a || [], bad = [], ins = q.querySelectorAll('.mi');
         spec.forEach(function (ans, m) {
           var res = check(vals[m] || '', ans, it.estricto);
           mark(ins[m], res !== 'mal');
@@ -599,7 +630,8 @@
 
     function buildItem(root, it, j) {
       if (it.t === 'choice') {
-        root.innerHTML = '<div class="opts">' + it.opts.map(function (o, k) { return '<button type="button" class="opt" data-k="' + k + '">' + esc(o) + '</button>'; }).join('') + '</div>';
+        root.innerHTML = (it.audio ? '<p class="listen">' + spk(it.audio) + ' <button type="button" class="speak" data-say="' + esc(it.audio) + '" data-slow aria-label="Yavaş dinle">🐢</button> <button type="button" class="btn btn-small showtxt">yazıyı göster</button><span class="ltxt" hidden>' + esc(it.audio) + '</span></p>' : '') + '<div class="opts">' + it.opts.map(function (o, k) { return '<button type="button" class="opt" data-k="' + k + '">' + esc(o) + '</button>'; }).join('') + '</div>';
+        var stx = $('.showtxt', root); if (stx) stx.onclick = function () { this.remove(); $('.ltxt', root).hidden = false; };
         root.querySelectorAll('.opt').forEach(function (o) {
           o.onclick = function () {
             answers[j] = +o.getAttribute('data-k');
@@ -610,7 +642,7 @@
         return;
       }
       if (it.t === 'fill' || it.t === 'translate' || it.t === 'dictado' || it.t === 'corrige') {
-        root.innerHTML = (it.t === 'dictado' ? '<p>' + spk(it.es) + ' <button type="button" class="speak" data-say="' + esc(it.es) + '" data-slow aria-label="Yavaş dinle">🐢</button></p>' : '') +
+        root.innerHTML = (it.clock ? clockSvg(it.clock[0], it.clock[1]) : '') + (it.t === 'dictado' ? '<p>' + spk(it.es) + ' <button type="button" class="speak" data-say="' + esc(it.es) + '" data-slow aria-label="Yavaş dinle">🐢</button></p>' : '') +
           (it.t === 'corrige' ? '<p class="wrongline">' + esc(it.frase) + '</p>' : '') +
           '<div class="qin"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" lang="es">' + ckBtn() + '</div>';
         var inp = $('input', root);
@@ -626,6 +658,10 @@
         if (it.t === 'tabla') {
           root.innerHTML = '<table class="tbl">' + (it.cols ? '<tr><th>' + esc(it.cols[0]) + '</th><th>' + esc(it.cols[1]) + '</th></tr>' : '') +
             it.rows.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td><input ' + inAttr + '></td></tr>'; }).join('') + '</table>' + ckBtn();
+        } else if (it.t === 'elige') {
+          root.innerHTML = '<p class="cloze">' + eligeParts(it.texto).map(function (p) {
+            return p.gap ? '<select class="mi"><option value="">…</option>' + shuffle(p.opts).map(function (o) { return '<option>' + esc(o) + '</option>'; }).join('') + '</select>' : esc(p.s);
+          }).join('') + '</p>' + ckBtn();
         } else if (it.t === 'cloze') {
           root.innerHTML = '<p class="cloze">' + clozeParts(it.texto).map(function (p) {
             return p.gap ? '<input ' + inAttr + ' size="' + Math.max(4, p.a[0].length + 1) + '">' : esc(p.s);
@@ -636,9 +672,9 @@
             return '<label class="cru-row"><span class="cru-n">' + (m + 1) + '</span><span class="cru-q">' + esc(c.q) + ' <small>(' + a0.length + ')</small></span><input ' + inAttr + ' maxlength="' + (a0.length + 4) + '"></label>';
           }).join('') + '</div>' + ckBtn();
         }
-        var ins = root.querySelectorAll('input.mi');
+        var ins = root.querySelectorAll('.mi');
         var readM = function () { answers[j] = Array.prototype.map.call(ins, function (x) { return x.value; }); };
-        ins.forEach(function (x) { x.addEventListener('input', readM); });
+        ins.forEach(function (x) { x.addEventListener('input', readM); x.addEventListener('change', readM); });
         onCk(root, it, j, readM);
         return;
       }
@@ -675,6 +711,41 @@
         onCk(root, it, j, function () { answers[j] = chosen.slice(); });
         return;
       }
+      if (it.t === 'marca') {
+        var on = [];
+        root.innerHTML = '<p class="marca">' + marcaToks(it.texto).map(function (x, m) { return '<button type="button" class="mk" data-m="' + m + '">' + esc(x.w) + '</button>'; }).join(' ') + '</p>' + ckBtn();
+        root.querySelectorAll('.mk').forEach(function (bt) {
+          bt.onclick = function () { var m = +bt.getAttribute('data-m'), k = on.indexOf(m); if (k < 0) on.push(m); else on.splice(k, 1); bt.classList.toggle('sel', k < 0); answers[j] = on.slice(); };
+        });
+        onCk(root, it, j, function () { answers[j] = on.slice(); });
+        return;
+      }
+      if (it.t === 'chat') {
+        var picks = [];
+        var drawC = function () {
+          var h = '<div class="chat">', st = 0, stop = false;
+          it.lineas.forEach(function (l) {
+            if (stop) return;
+            if (!l.opts) { h += '<div class="bub them"><b>' + esc(l.who || '') + '</b>' + esc(l.es) + spk(l.es) + '</div>'; return; }
+            var p = picks[st];
+            if (p === undefined) {
+              h += '<div class="bub-opts" data-st="' + st + '">' + shuffle(l.opts.map(function (o, k) { return k; })).map(function (k) { return '<button type="button" class="opt" data-k="' + k + '">' + esc(l.opts[k]) + '</button>'; }).join('') + '</div>';
+              stop = true;
+            } else h += '<div class="bub me' + (serio ? '' : (p === l.a ? ' right' : ' wrong')) + '">' + esc(l.opts[p]) + '</div>';
+            st++;
+          });
+          root.innerHTML = h + '</div>';
+          root.querySelectorAll('.bub-opts .opt').forEach(function (o) {
+            o.onclick = function () {
+              picks.push(+o.getAttribute('data-k')); answers[j] = picks.slice(); drawC();
+              var nst = it.lineas.filter(function (l) { return l.opts; }).length;
+              if (picks.length === nst && !serio) grade(it, j);
+            };
+          });
+        };
+        drawC();
+        return;
+      }
       if (it.t === 'order') {
         var poolO = shuffle(it.words.map(function (w, k) { return { w: w, k: k }; }));
         var builtO = [];
@@ -683,7 +754,7 @@
             '<div class="chips">' + poolO.map(function (x) { var used = builtO.indexOf(x) >= 0; return '<button type="button" class="chip' + (used ? ' used' : '') + '" data-k="' + x.k + '"' + (used ? ' disabled' : '') + '>' + esc(x.w) + '</button>'; }).join('') + '</div>' + ckBtn();
           root.querySelectorAll('.chips .chip').forEach(function (c) { c.onclick = function () { builtO.push(poolO.find(function (x) { return x.k === +c.getAttribute('data-k'); })); draw(); }; });
           root.querySelectorAll('.built .chip').forEach(function (c) { c.onclick = function () { builtO.splice(+c.getAttribute('data-n'), 1); draw(); }; });
-          onCk(root, it, j, function () { answers[j] = builtO.map(function (x) { return x.w; }).join(' '); });
+          onCk(root, it, j, function () { answers[j] = builtO.map(function (x) { return x.w; }).join(it.sep !== undefined ? it.sep : ' '); });
         };
         draw();
         return;
