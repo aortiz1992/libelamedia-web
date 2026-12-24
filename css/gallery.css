@@ -245,3 +245,8 @@
 @media (prefers-reduced-motion: reduce) {
   .g-media, .g-label, .g-tile::after { transition: none; }
 }
+
+/* piezas enteras, sin recortar el producto (PORTFOLIO_WEB 2026-12-24): fondo del propio render */
+.p-media.fit-contain .p-item { background: var(--fit-bg, var(--white)); }
+.p-media.fit-contain .p-item img,
+.p-media.fit-contain .p-item video { object-fit: contain; }

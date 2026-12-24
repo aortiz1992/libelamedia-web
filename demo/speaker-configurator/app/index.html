@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Speaker configurator (demo)</title><link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Lato;src:url(fonts/Lato-Regular.ttf);font-weight:400}@font-face{font-family:Lato;src:url(fonts/Lato-Bold.ttf);font-weight:700}
+*{box-sizing:border-box;margin:0}html,body{height:100%}body{font:400 16px/1.4 Lato,Arial,sans-serif;color:#111;background:#fff;display:grid;grid-template-columns:1fr 392px;overflow:hidden}
+#stage{position:relative;background:radial-gradient(circle at 50% 42%,#f6f6f4,#dededb);min-width:0;min-height:0}#stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;touch-action:none;cursor:grab}
+.tools{position:absolute;left:24px;bottom:24px;display:flex;gap:8px}.tools button{font:700 15px Lato;height:44px;padding:0 18px;border:0;border-radius:22px;background:#fff;color:#111;cursor:pointer}.tools button[aria-pressed=true]{background:#111;color:#ff0}
+aside{padding:32px;display:flex;flex-direction:column;gap:24px;overflow:auto;border-left:1px solid #e4e4e2}
+h1{font-size:28px;line-height:1.2}.price{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}.head{display:flex;flex-direction:column;gap:4px}
+fieldset{border:0;padding:0}legend{padding:0;font-weight:700;margin-bottom:10px}legend span{font-weight:400;color:#5c5c5c;margin-left:8px}
+.sw{display:flex;gap:12px}.sw button{width:48px;height:48px;border-radius:50%;border:1px solid #00000030;cursor:pointer;background-size:cover;outline:2px solid transparent;outline-offset:3px;padding:0}.sw button[aria-checked=true]{outline-color:#111}
+.cta{margin-top:auto;font:700 16px Lato;height:52px;border:0;border-radius:4px;background:#ff0;color:#111;cursor:pointer}.note{font-size:14px;color:#5c5c5c}
+:focus-visible{outline:3px solid #111!important;outline-offset:3px}
+@media(max-width:760px){body{grid-template-columns:1fr;grid-template-rows:46% 1fr}aside{border:0;padding:18px 20px 20px;gap:14px}.head{flex-direction:row;justify-content:space-between;align-items:baseline}h1,.price{font-size:21px}legend{margin-bottom:7px}.sw button{width:44px;height:44px}.tools{left:16px;bottom:14px}.note{display:none}}
+</style></head><body>
+<div id="stage"><div class="tools"><button id="ex" aria-pressed="false">Look inside</button><button id="rs">Reset view</button></div></div>
+<aside><div class="head"><h1>Tabletop speaker</h1><div class="price" id="price" aria-live="polite"></div></div><div id="opts" style="display:contents"></div>
+<button class="cta" id="cta">Request a quote</button><p class="note" id="note">Demo product. Prices are examples.</p></aside>
+<script type="module" src="app.js?v=20261224a"></script></body></html>
