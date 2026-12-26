@@ -70,7 +70,7 @@ footer{color:#565959;font-size:12px;padding:20px 0 40px}
   <li><b>01, 02, 05 and 07</b>: your picks are in: 01 two staircase rows, 02 pairs, 05 C and 07 (your 08) B, both with the tattoo.</li>
   <li><b>A+ 01</b>: cuffs lowered on both feet to match the other images.</li>
   <li><b>A+ 03</b>: small 10× added beneath the socks. The socks themselves are unchanged. The 10× sits just below the 100 px guide.</li>
-  <li><b>A+ 04 Familiensache</b>: new version C with a shorter sock, in the same proportions as the product images, plus an extra version D with a length between B and C. They are shown below with the previous two. <b>Please tell us A, B, C or D.</b></li>
+  <li><b>A+ 04 Familiensache</b>: new version C with a shorter sock, in the same proportions as the product images, plus an extra version D with a length between A and B. They are shown below with the previous two. <b>Please tell us A, B, C or D.</b></li>
   <li><b>Everything else</b>: unchanged, as approved.</li>
   <li>Still to come on our side: German proofreading.</li>
  </ul>
@@ -124,19 +124,19 @@ footer{color:#565959;font-size:12px;padding:20px 0 40px}
 <div class="sec">
  <h2>Von der Marke</h2>
  <div class="aplus">
-  <img src="img/aplus_01_basic.jpg?v=7" alt="Basic, nie langweilig" width="1464" height="600" loading="lazy">
-  <img src="img/aplus_02_little_things.jpg?v=7" alt="Kleine Dinge zählen" width="1464" height="600" loading="lazy">
-  <img src="img/aplus_03_pack.jpg?v=7" alt="10 Paar, alle in Weiß" width="1464" height="600" loading="lazy">
+  <img src="img/aplus_01_basic.jpg?v=8" alt="Basic, nie langweilig" width="1464" height="600" loading="lazy">
+  <img src="img/aplus_02_little_things.jpg?v=8" alt="Kleine Dinge zählen" width="1464" height="600" loading="lazy">
+  <img src="img/aplus_03_pack.jpg?v=8" alt="10 Paar, alle in Weiß" width="1464" height="600" loading="lazy">
   <p style="margin:26px 0 8px;font:600 14px/1.4 Arial,sans-serif;color:#111">Familiensache · A · first version</p>
-  <img src="img/aplus_04_family_a.jpg?v=7" alt="Familiensache A" width="1464" height="600" loading="lazy">
+  <img src="img/aplus_04_family_a.jpg?v=8" alt="Familiensache A" width="1464" height="600" loading="lazy">
   <p style="margin:26px 0 8px;font:600 14px/1.4 Arial,sans-serif;color:#111">Familiensache · B · previous version</p>
-  <img src="img/aplus_04_family_b.jpg?v=7" alt="Familiensache B" width="1464" height="600" loading="lazy">
+  <img src="img/aplus_04_family_b.jpg?v=8" alt="Familiensache B" width="1464" height="600" loading="lazy">
   <p style="margin:26px 0 8px;font:600 14px/1.4 Arial,sans-serif;color:#111">Familiensache · C · new, shorter sock</p>
-  <img src="img/aplus_04_family_c.jpg?v=7" alt="Familiensache C" width="1464" height="600" loading="lazy">
-  <p style="margin:26px 0 8px;font:600 14px/1.4 Arial,sans-serif;color:#111">Familiensache · D · new, length between B and C</p>
-  <img src="img/aplus_04_family_d.jpg?v=7" alt="Familiensache D" width="1464" height="600" loading="lazy">
-  <img src="img/aplus_05_ordinary.jpg?v=7" alt="Alltag heißt nicht gewöhnlich" width="1464" height="600" loading="lazy">
-  <img src="img/aplus_06_edge.jpg?v=7" alt="Everyday with an edge" width="1464" height="600" loading="lazy">
+  <img src="img/aplus_04_family_c.jpg?v=8" alt="Familiensache C" width="1464" height="600" loading="lazy">
+  <p style="margin:26px 0 8px;font:600 14px/1.4 Arial,sans-serif;color:#111">Familiensache · D · new, length between A and B</p>
+  <img src="img/aplus_04_family_d.jpg?v=8" alt="Familiensache D" width="1464" height="600" loading="lazy">
+  <img src="img/aplus_05_ordinary.jpg?v=8" alt="Alltag heißt nicht gewöhnlich" width="1464" height="600" loading="lazy">
+  <img src="img/aplus_06_edge.jpg?v=8" alt="Everyday with an edge" width="1464" height="600" loading="lazy">
  </div>
 </div>
 <footer>Preview prepared by LIBELAMEDIA for VOXENE · short white socks · private page</footer>
@@ -159,12 +159,12 @@ function file(s) { return s.opts[pick[s.id]][1]; }
 function render() {
  $('thumbs').innerHTML = SLOTS.map((s, i) =>
   `<button class="th${s.video ? ' vid' : ''}${i === cur ? ' on' : ''}" data-i="${i}" aria-label="${s.name}">` +
-  `<img src="img/${s.video ? 'video_poster' : 't_' + file(s)}.jpg?v=7" alt="">` +
+  `<img src="img/${s.video ? 'video_poster' : 't_' + file(s)}.jpg?v=8" alt="">` +
   (s.video ? '<i></i>' : '') + (s.opts && s.opts.length > 1 ? '<span class="dot"></span>' : '') + '</button>').join('');
  const s = SLOTS[cur];
  $('stage').innerHTML = s.video
-  ? '<video src="video.mp4" poster="img/video_poster.jpg?v=7" controls autoplay playsinline></video>'
-  : `<img src="img/${file(s)}.jpg?v=7" alt="${s.id} ${s.name}">`;
+  ? '<video src="video.mp4" poster="img/video_poster.jpg?v=8" controls autoplay playsinline></video>'
+  : `<img src="img/${file(s)}.jpg?v=8" alt="${s.id} ${s.name}">`;
  $('opts').innerHTML = s.opts && s.opts.length > 1
   ? `<div class="lab">${s.id} ${s.name}: ${s.opts.length} options</div><div class="row">` +
     s.opts.map((o, k) => `<button data-k="${k}" class="${k === pick[s.id] ? 'on' : ''}">${o[0]}</button>`).join('') + '</div>'
