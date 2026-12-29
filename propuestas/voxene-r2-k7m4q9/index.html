@@ -65,12 +65,11 @@ footer{color:#565959;font-size:12px;padding:20px 0 40px}
 
 <div class="wrap">
 <div class="notes">
- <h2>General creative feedback · applied</h2>
+ <h2>Creative feedback, 29 Dec · applied</h2>
  <ul>
-  <li><b>04</b>: certification badge, origin stamp and their heading removed. The focus is on the knit and the fibre composition, which still needs your confirmation.</li>
-  <li><b>A+ 02 Kleine Dinge zählen</b>: shorter cards, with the same height, alignment and spacing as the white short socks.</li>
-  <li><b>A+</b>: Familiensache is out. The A+ now has the five sections from your list.</li>
-  <li><b>01, 02 and A+ 03</b>: the socks already pointed left, so nothing changed.</li>
+  <li><b>04 Materials</b>: headline slightly lower, percentage and material name higher, and both exactly the same width (506 px). Your brief sets COTTON at 96 px; BAUMWOLLE is longer, so it uses a smaller size to match the width of the percentage.</li>
+  <li><b>98 %</b> is still a placeholder until you confirm the fibre composition.</li>
+  <li><b>A+ 03 Pack contents</b>: one template for all three products. Same margins (200 px left and right, 100 px top and bottom), heading position, image area and label size.</li>
   <li>Everything else is unchanged.</li>
   <li>Still to come on our side: German proofreading.</li>
  </ul>
@@ -123,17 +122,17 @@ footer{color:#565959;font-size:12px;padding:20px 0 40px}
 <div class="sec">
  <h2>Von der Marke</h2>
  <div class="aplus">
-  <img src="img/aplus_01_basic.jpg?v=24" alt="Basic, nie langweilig" width="1464" height="600" loading="lazy">
-  <img src="img/aplus_02_little_things.jpg?v=24" alt="Kleine Dinge zählen" width="1464" height="600" loading="lazy">
-  <img src="img/aplus_03_pack.jpg?v=24" alt="6 Paar, 3 Farben" width="1464" height="600" loading="lazy">
-  <img src="img/aplus_05_ordinary.jpg?v=24" alt="Alltag heißt nicht gewöhnlich" width="1464" height="600" loading="lazy">
-  <img src="img/aplus_06_edge.jpg?v=24" alt="Everyday with an edge" width="1464" height="600" loading="lazy">
+  <img src="img/aplus_01_basic.jpg?v=25" alt="Basic, nie langweilig" width="1464" height="600" loading="lazy">
+  <img src="img/aplus_02_little_things.jpg?v=25" alt="Kleine Dinge zählen" width="1464" height="600" loading="lazy">
+  <img src="img/aplus_03_pack.jpg?v=25" alt="6 Paar, 3 Farben" width="1464" height="600" loading="lazy">
+  <img src="img/aplus_05_ordinary.jpg?v=25" alt="Alltag heißt nicht gewöhnlich" width="1464" height="600" loading="lazy">
+  <img src="img/aplus_06_edge.jpg?v=25" alt="Everyday with an edge" width="1464" height="600" loading="lazy">
  </div>
 </div>
 
 <div class="sec">
  <h2>Videos zu diesem Produkt</h2>
- <div class="video"><video src="video.mp4" poster="img/video_poster.jpg?v=24" controls playsinline preload="none"></video></div>
+ <div class="video"><video src="video.mp4" poster="img/video_poster.jpg?v=25" controls playsinline preload="none"></video></div>
 </div>
 <footer>Preview prepared by LIBELAMEDIA for VOXENE · striped crew socks · private page</footer>
 </div>
@@ -156,12 +155,12 @@ function file(s) { return s.opts[pick[s.id]][1]; }
 function render() {
  $('thumbs').innerHTML = SLOTS.map((s, i) =>
   `<button class="th${s.video ? ' vid' : ''}${i === cur ? ' on' : ''}" data-i="${i}" aria-label="${s.name}">` +
-  `<img src="img/${s.video ? 'video_poster' : 't_' + file(s)}.jpg?v=24" alt="">` +
+  `<img src="img/${s.video ? 'video_poster' : 't_' + file(s)}.jpg?v=25" alt="">` +
   (s.video ? '<i></i>' : '') + (s.opts && s.opts.length > 1 ? '<span class="dot"></span>' : '') + '</button>').join('');
  const s = SLOTS[cur];
  $('stage').innerHTML = s.video
-  ? '<video src="video.mp4" poster="img/video_poster.jpg?v=24" controls autoplay playsinline></video>'
-  : `<img src="img/${file(s)}.jpg?v=24" alt="${s.id} ${s.name}">`;
+  ? '<video src="video.mp4" poster="img/video_poster.jpg?v=25" controls autoplay playsinline></video>'
+  : `<img src="img/${file(s)}.jpg?v=25" alt="${s.id} ${s.name}">`;
  $('opts').innerHTML = s.opts && s.opts.length > 1
   ? `<div class="lab">${s.id} ${s.name}: ${s.opts.length} options</div><div class="row">` +
     s.opts.map((o, k) => `<button data-k="${k}" class="${k === pick[s.id] ? 'on' : ''}">${o[0]}</button>`).join('') + '</div>'
