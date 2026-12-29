@@ -72,7 +72,7 @@ footer{color:#565959;font-size:12px;padding:20px 0 40px}
  <h2>General creative feedback · applied</h2>
  <ul>
   <li><b>01</b>: five new hero tests next to the current one. <b>Which one do you like best?</b> They are side by side below, and also under the main image.</li>
-  <li>For the main image, the public Amazon guides we found favour <b>Current, E and F</b>. To be confirmed in Seller Central.</li>
+  <li>For the main image, the public Amazon guides we found favour <b>Current and F</b>. To be confirmed in Seller Central. <b>E</b> follows your reference with three socks, so it does not show the full 10-pair pack.</li>
   <li><b>01, 02 and A+ 03</b>: all standalone socks now point left.</li>
   <li><b>03</b>: new version with the true short-sock height. The original is kept as a reference for a longer sock.</li>
   <li><b>04</b>: certification badge, origin stamp and their heading removed. The focus is on the knit and the fibre composition, which still needs your confirmation.</li>
@@ -89,12 +89,12 @@ footer{color:#565959;font-size:12px;padding:20px 0 40px}
 <div class="tests">
  <h2>Hero tests, side by side</h2>
  <div class="grid">
-  <figure><img src="img/01_main.jpg?v=9" alt="Hero test Current" width="1600" height="1600"><figcaption><b>Current</b> · turned left</figcaption></figure>
-  <figure><img src="img/01_main_a.jpg?v=9" alt="Hero test A" width="1600" height="1600"><figcaption><b>A</b> · worn above pack</figcaption></figure>
-  <figure><img src="img/01_main_b.jpg?v=9" alt="Hero test B" width="1600" height="1600"><figcaption><b>B</b> · cuff detail alongside</figcaption></figure>
-  <figure><img src="img/01_main_d.jpg?v=9" alt="Hero test D" width="1600" height="1600"><figcaption><b>D</b> · pack with placeholder box</figcaption></figure>
-  <figure><img src="img/01_main_e.jpg?v=9" alt="Hero test E" width="1600" height="1600"><figcaption><b>E</b> · shaped socks</figcaption></figure>
-  <figure><img src="img/01_main_f.jpg?v=9" alt="Hero test F" width="1600" height="1600"><figcaption><b>F</b> · VOXENE V</figcaption></figure>
+  <figure><img src="img/01_main.jpg?v=10" alt="Hero test Current" width="1600" height="1600"><figcaption><b>Current</b> · turned left</figcaption></figure>
+  <figure><img src="img/01_main_a.jpg?v=10" alt="Hero test A" width="1600" height="1600"><figcaption><b>A</b> · worn above pack</figcaption></figure>
+  <figure><img src="img/01_main_b.jpg?v=10" alt="Hero test B" width="1600" height="1600"><figcaption><b>B</b> · cuff detail alongside</figcaption></figure>
+  <figure><img src="img/01_main_d.jpg?v=10" alt="Hero test D" width="1600" height="1600"><figcaption><b>D</b> · pack with placeholder box</figcaption></figure>
+  <figure><img src="img/01_main_e.jpg?v=10" alt="Hero test E" width="1600" height="1600"><figcaption><b>E</b> · shaped socks</figcaption></figure>
+  <figure><img src="img/01_main_f.jpg?v=10" alt="Hero test F" width="1600" height="1600"><figcaption><b>F</b> · VOXENE V</figcaption></figure>
  </div>
 </div>
 
@@ -141,11 +141,11 @@ footer{color:#565959;font-size:12px;padding:20px 0 40px}
 <div class="sec">
  <h2>Von der Marke</h2>
  <div class="aplus">
-  <img src="img/aplus_01_basic.jpg?v=9" alt="Basic, nie langweilig" width="1464" height="600" loading="lazy">
-  <img src="img/aplus_02_little_things.jpg?v=9" alt="Kleine Dinge zählen" width="1464" height="600" loading="lazy">
-  <img src="img/aplus_03_pack.jpg?v=9" alt="10 Paar, alle in Weiß" width="1464" height="600" loading="lazy">
-  <img src="img/aplus_05_ordinary.jpg?v=9" alt="Alltag heißt nicht gewöhnlich" width="1464" height="600" loading="lazy">
-  <img src="img/aplus_06_edge.jpg?v=9" alt="Everyday with an edge" width="1464" height="600" loading="lazy">
+  <img src="img/aplus_01_basic.jpg?v=10" alt="Basic, nie langweilig" width="1464" height="600" loading="lazy">
+  <img src="img/aplus_02_little_things.jpg?v=10" alt="Kleine Dinge zählen" width="1464" height="600" loading="lazy">
+  <img src="img/aplus_03_pack.jpg?v=10" alt="10 Paar, alle in Weiß" width="1464" height="600" loading="lazy">
+  <img src="img/aplus_05_ordinary.jpg?v=10" alt="Alltag heißt nicht gewöhnlich" width="1464" height="600" loading="lazy">
+  <img src="img/aplus_06_edge.jpg?v=10" alt="Everyday with an edge" width="1464" height="600" loading="lazy">
  </div>
 </div>
 <footer>Preview prepared by LIBELAMEDIA for VOXENE · short white socks · private page</footer>
@@ -168,12 +168,12 @@ function file(s) { return s.opts[pick[s.id]][1]; }
 function render() {
  $('thumbs').innerHTML = SLOTS.map((s, i) =>
   `<button class="th${s.video ? ' vid' : ''}${i === cur ? ' on' : ''}" data-i="${i}" aria-label="${s.name}">` +
-  `<img src="img/${s.video ? 'video_poster' : 't_' + file(s)}.jpg?v=9" alt="">` +
+  `<img src="img/${s.video ? 'video_poster' : 't_' + file(s)}.jpg?v=10" alt="">` +
   (s.video ? '<i></i>' : '') + (s.opts && s.opts.length > 1 ? '<span class="dot"></span>' : '') + '</button>').join('');
  const s = SLOTS[cur];
  $('stage').innerHTML = s.video
-  ? '<video src="video.mp4" poster="img/video_poster.jpg?v=9" controls autoplay playsinline></video>'
-  : `<img src="img/${file(s)}.jpg?v=9" alt="${s.id} ${s.name}">`;
+  ? '<video src="video.mp4" poster="img/video_poster.jpg?v=10" controls autoplay playsinline></video>'
+  : `<img src="img/${file(s)}.jpg?v=10" alt="${s.id} ${s.name}">`;
  $('opts').innerHTML = s.opts && s.opts.length > 1
   ? `<div class="lab">${s.id} ${s.name}: ${s.opts.length} options</div><div class="row">` +
     s.opts.map((o, k) => `<button data-k="${k}" class="${k === pick[s.id] ? 'on' : ''}">${o[0]}</button>`).join('') + '</div>'
